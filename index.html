@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dotace Budišovice</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: obecní úřad, starosta a zastupitelé hledají peníze na projekty
+   IDEA dotační kalendář jako úřední deska s razítky uzávěrek
+   PICTURE časová osa 90 dnů: uzávěrky otevřených výzev, červeně do 14 dnů
+   COLOUR bílá, inkoust #121212, červená #e3120b pro termíny, břidlicová #2e6f8e, panely #e3ecf0
+   TYPE Source Serif 4 600 + Inter
+   LAYOUT nahoře titul a čísla, pod tím osa přes celou šířku, pak filtry vlevo a seznam vpravo; na mobilu pod sebou */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef0);--mut:light-dark(#5b6670,#9aa8b0);--red:light-dark(#e3120b,#ff5a4a);--sl:light-dark(#2e6f8e,#7cb8d4);--pn:light-dark(#e3ecf0,#18262e);--ln:light-dark(#cfd9de,#2a3a43)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.02em;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sl);outline-offset:2px}
+.nw{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{border-bottom:1px solid var(--ln)}
+.tab-red{width:44px;height:8px;background:var(--red);margin-bottom:14px}
+.hd{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.hd h1{font-size:clamp(32px,5vw,48px)}
+.hd p{margin:6px 0 0;color:var(--mut)}
+nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+nav a{padding:10px 14px;border-radius:6px;text-decoration:none;color:var(--ink);font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);margin-top:22px}
+.kpi div{background:var(--bg);padding:12px 14px}
+.kpi b{display:block;font:600 clamp(28px,4vw,40px)/1 "Source Serif 4",Georgia,serif}
+.kpi span{color:var(--mut);font-size:14px}
+.kpi .hot b{color:var(--red)}
+</style>
+<header class="band top"><div class="wrap">
+  <div class="tab-red"></div>
+  <div class="hd">
+    <div><h1>Dotace pro Budišovice</h1><p id="sub">Výzvy pro obec z EU, státu, kraje a MAS Opavsko</p></div>
+    <nav><a href="#" id="nv-d">Výzvy</a><a href="#v=zdroje" id="nv-z">Sledované zdroje</a></nav>
+  </div>
+  <div class="kpi" id="kpi">
+    <div><b id="k-o">–</b><span>otevřených</span></div>
+    <div class="hot"><b id="k-h">–</b><span>končí do 14 dnů</span></div>
+    <div><b id="k-p">–</b><span>připravovaných</span></div>
+    <div><b id="k-n">–</b><span>nových za 7 dní</span></div>
+  </div>
+</div></header>
+
+<style>
+.axis{background:var(--pn)}
+.axis h2{font-size:22px;margin-bottom:4px}
+.axis p{margin:0 0 10px;color:var(--mut);font-size:14px}
+.fig{position:relative;min-height:150px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--pn);stroke-width:4px}
+.mk{cursor:pointer}
+</style>
+<section class="band axis" id="v-axis"><div class="wrap">
+  <h2 id="ax-t">Uzávěrky v příštích 90 dnech</h2>
+  <p>Každá značka je jedna otevřená výzva. Červené končí do 14 dnů. Klepnutím otevřete detail.</p>
+  <div class="fig"><svg id="ax" role="img" aria-label="Časová osa uzávěrek"></svg></div>
+</div></section>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
+.flt{background:var(--pn);border-radius:8px;padding:16px;display:grid;gap:16px}
+@media(min-width:821px){.flt{position:sticky;top:12px}}
+.flt h3{font:600 14px Inter,sans-serif;margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--ln);background:var(--bg);border-radius:99px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--sl);border-color:var(--sl);color:#fff}
+.flt input[type=search],.flt input[type=date],.flt select{width:100%;padding:9px 10px;border:1px solid var(--ln);border-radius:6px;background:var(--bg);min-height:44px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.ck{display:flex;gap:8px;align-items:center;font-size:15px;min-height:36px;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--sl)}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:6px;padding:10px 14px;min-height:44px;cursor:pointer;font-weight:500}
+.btn.ghost{background:transparent;color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.bar p{margin:0;color:var(--mut);font-size:14px}
+.list{border-top:2px solid var(--ink)}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:14px 4px;border-bottom:1px solid var(--ln);cursor:pointer}
+.it:hover{background:var(--pn)}
+.it h3{font-size:19px;grid-column:1}
+.it .meta{grid-column:1;color:var(--mut);font-size:14px}
+.it .tags{grid-column:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tg{font-size:13px;border:1px solid var(--ln);border-radius:4px;padding:1px 7px}
+.side{grid-column:2;grid-row:1/span 3;text-align:right;display:grid;align-content:start;gap:2px}
+.st{font-size:13px;font-weight:600}
+.st.o{color:var(--sl)}.st.p{color:var(--mut)}.st.u{color:var(--mut);text-decoration:line-through}
+.dl{font:600 20px/1.1 "Source Serif 4",Georgia,serif;white-space:nowrap}
+.it.hot .dl{color:var(--red)}
+.amt{font-size:14px;white-space:nowrap;color:var(--mut)}
+.it.dis{opacity:.55}
+@media(max-width:520px){.it{grid-template-columns:minmax(0,1fr)}.side{grid-column:1;grid-row:auto;text-align:left;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}}
+.empty{padding:40px 12px;text-align:center;color:var(--mut)}
+.empty h3{color:var(--ink);font-size:22px;margin-bottom:6px}
+</style>
+<main class="band" id="v-dotace"><div class="wrap main">
+  <aside class="flt" aria-label="Filtry">
+    <div><label class="ck" style="display:block;font:600 14px Inter;margin-bottom:6px" for="q">Hledat</label><input type="search" id="q" placeholder="název nebo popis"></div>
+    <div><h3>Stav</h3><div class="chips" id="f-st"></div></div>
+    <div><h3>Oblast</h3><div class="chips" id="f-ob"></div></div>
+    <div><h3>Úroveň</h3><div class="chips" id="f-ur"></div></div>
+    <div><h3><label for="f-po">Poskytovatel</label></h3><select id="f-po"><option value="">Všichni</option></select></div>
+    <div><h3>Uzávěrka mezi</h3><div class="two"><input type="date" id="f-od" aria-label="od"><input type="date" id="f-do" aria-label="do"></div></div>
+    <label class="ck"><input type="checkbox" id="f-new"> Jen novinky za 7 dní</label>
+    <label class="ck"><input type="checkbox" id="f-dis"> <span id="dis-l">Zobrazit i nedostupné</span></label>
+    <button class="btn ghost" id="reset" type="button">Zrušit filtry</button>
+  </aside>
+  <section>
+    <div class="bar"><p id="cnt">Načítám…</p><button class="btn" id="csv" type="button" hidden>Export CSV</button></div>
+    <div class="list" id="list"></div>
+  </section>
+</div></main>
+
+<style>
+.src table{width:100%;border-collapse:collapse;font-size:15px}
+.src th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 6px}
+.src td{border-bottom:1px solid var(--ln);padding:8px 6px;vertical-align:top}
+.src td.n{text-align:right;font-variant-numeric:tabular-nums}
+.src a{color:var(--sl);overflow-wrap:anywhere}
+.src .bad{color:var(--red);font-weight:600}
+.run{background:var(--pn);border-radius:8px;padding:14px 16px;margin:0 0 18px}
+.run ul{margin:6px 0 0;padding-left:20px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.stack td.n{text-align:right}}
+</style>
+<section class="band src" id="v-zdroje" hidden><div class="wrap">
+  <h2 style="font-size:30px;margin-bottom:8px">Sledované zdroje</h2>
+  <p style="color:var(--mut);margin:0 0 18px">Weby, které aplikace každou noc prochází. Detail výzvy je vždy na webu poskytovatele.</p>
+  <div class="run" id="run">Poslední běh: zatím neproběhl.</div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Zdroj</th><th>Úroveň</th><th>Priorita</th><th>Stav</th><th>Poslední běh</th><th>Záznamů</th></tr></thead><tbody id="srcb"></tbody></table></div>
+</div></section>
+
+<style>
+.ov{position:fixed;inset:0;background:color-mix(in srgb,#000 45%,transparent);display:flex;justify-content:flex-end;z-index:9}
+.ov[hidden]{display:none}
+.pnl{background:var(--bg);width:min(640px,100%);height:100%;overflow:auto;padding:24px max(4vw,16px) 40px}
+.pnl h2{font-size:clamp(24px,3.5vw,32px);margin:10px 0 6px}
+.warn{background:color-mix(in srgb,var(--red) 12%,var(--bg));border-left:4px solid var(--red);padding:10px 12px;margin:12px 0;font-weight:500}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:12px 18px;background:var(--red);color:#fff;border-radius:6px;font-weight:600;text-decoration:none;margin:10px 0 16px}
+.kv{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);border-top:1px solid var(--ln)}
+.kv dt,.kv dd{margin:0;padding:8px 0;border-bottom:1px solid var(--ln)}
+.kv dt{color:var(--mut);font-size:14px}
+.kv dd{overflow-wrap:anywhere}
+.hist{margin:0;padding-left:20px;font-size:15px}
+</style>
+<div class="ov" id="ov" hidden><div class="pnl" role="dialog" aria-modal="true" aria-labelledby="d-t">
+  <button class="btn ghost" id="x" type="button">Zavřít</button>
+  <h2 id="d-t"></h2>
+  <div id="d-w" class="warn" hidden>Termín ověřte na webu poskytovatele.</div>
+  <a id="d-a" class="go" target="_blank" rel="noopener">Detail na webu poskytovatele</a>
+  <p id="d-p"></p>
+  <dl class="kv" id="d-kv"></dl>
+  <h3 style="font-size:18px;margin:20px 0 6px">Historie změn termínů a částek</h3>
+  <ul class="hist" id="d-h"></ul>
+</div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const OBL={"doprava":"Doprava","voda":"Voda","zivotni-prostredi":"Životní prostředí","energie":"Energie","skolstvi":"Školství","socialni-zdravotni":"Sociální a zdravotní","kultura-pamatky":"Kultura a památky","sport-volny-cas":"Sport a volný čas","cestovni-ruch":"Cestovní ruch","bydleni":"Bydlení","verejna-sprava-digitalizace":"Veřejná správa","bezpecnost-hasici":"Bezpečnost a hasiči","projektova-priprava":"Projektová příprava"};
+const URO={"EU":"EU","narodni":"Národní","krajska":"Krajská","MAS":"MAS"};
+const STV={o:"Otevřená",p:"Připravovaná",u:"Uzavřená"};
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const TODAY=iso(new Date());
+const addD=(s,n)=>{const [y,m,d]=s.split("-").map(Number);return iso(new Date(y,m-1,d+n))};
+const dnum=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).getTime()/864e5};
+const cz=s=>{if(!s)return"";const [y,m,d]=s.split("-");return (+d)+". "+(+m)+". "+y};
+const kc=n=>typeof n==="number"?n.toLocaleString("cs-CZ")+" Kč":"";
+const norm=s=>(s||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+let profil={pocetObyvatel:811,mas:"MAS Opavsko"};
+let all=[],srcs=[],runs=[];
+const F={st:["o","p"],ob:[],ur:[],po:"",od:"",do:"",nw:false,dis:false,q:""};
+const DEF=JSON.stringify(F);
+function readHash(){
+  const p=new URLSearchParams(location.hash.slice(1));
+  const d=JSON.parse(DEF);
+  for(const k of ["st","ob","ur"])if(p.has(k))d[k]=p.get(k).split(",").filter(Boolean);
+  for(const k of ["po","od","do","q"])if(p.has(k))d[k]=p.get(k);
+  d.nw=p.get("nw")==="1";d.dis=p.get("dis")==="1";
+  Object.assign(F,d);return p.get("v")==="zdroje";
+}
+let VIEW=readHash();
+const save=()=>{
+  const p=new URLSearchParams(),d=JSON.parse(DEF);
+  if(VIEW)p.set("v","zdroje");
+  for(const k of ["st","ob","ur"])if(F[k].join(",")!==d[k].join(","))p.set(k,F[k].join(","));
+  for(const k of ["po","od","do","q"])if(F[k])p.set(k,F[k]);
+  if(F.nw)p.set("nw","1");if(F.dis)p.set("dis","1");
+  const h=p.toString();history.replaceState(null,"",h?"#"+h:location.pathname+location.search);
+};
+
+function stav(r){
+  if(r.prijemDo&&r.prijemDo<TODAY)return"u";
+  if(r.prijemOd&&r.prijemOd>TODAY)return"p";
+  if(r.stavZdroje==="pripravovana")return"p";
+  return"o";
+}
+function dostupna(r){
+  const n=profil.pocetObyvatel,l=r.limitObyvatel;
+  if(l&&((typeof l.min==="number"&&n<l.min)||(typeof l.max==="number"&&n>l.max)))return false;
+  if(Array.isArray(r.zadatele)&&r.zadatele.length&&!r.zadatele.includes("obec")&&!r.zadatele.includes("svazek-obci"))return false;
+  if(r.uroven==="MAS"&&norm(r.poskytovatel).indexOf(norm(profil.mas).replace(/^mas /,""))<0)return false;
+  return true;
+}
+function prep(r,id){const s=stav(r);return Object.assign({},r,{_id:id,_s:s,_ok:dostupna(r),_hot:s==="o"&&r.prijemDo&&dnum(r.prijemDo)-dnum(TODAY)<=14,_q:norm((r.nazev||"")+" "+(r.popis||""))})}
+
+function filtered(withDis){
+  const q=norm(F.q).trim(),n7=addD(TODAY,-7);
+  return all.filter(r=>{
+    if(r.archiv)return false;
+    if(!withDis&&!F.dis&&!r._ok)return false;
+    if(F.st.length&&!F.st.includes(r._s))return false;
+    if(F.ob.length&&!(r.oblasti||[]).some(o=>F.ob.includes(o)))return false;
+    if(F.ur.length&&!F.ur.includes(r.uroven))return false;
+    if(F.po&&r.poskytovatel!==F.po)return false;
+    if(F.od&&(!r.prijemDo||r.prijemDo<F.od))return false;
+    if(F.do&&(!r.prijemDo||r.prijemDo>F.do))return false;
+    if(F.nw&&!(r.prvniVyskyt>=n7))return false;
+    if(q&&!q.split(/\s+/).every(w=>r._q.includes(w)))return false;
+    return true;
+  }).sort((a,b)=>{
+    const o={o:0,p:1,u:2};if(o[a._s]!==o[b._s])return o[a._s]-o[b._s];
+    const ka=a._s==="p"?a.prijemOd:a.prijemDo,kb=b._s==="p"?b.prijemOd:b.prijemDo;
+    if(ka&&kb)return a._s==="u"?kb.localeCompare(ka):ka.localeCompare(kb);
+    return ka?-1:kb?1:(a.nazev||"").localeCompare(b.nazev||"","cs");
+  });
+}
+
+function chips(el,opts,key){
+  el.innerHTML="";
+  for(const [v,l] of opts){const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=l;b.setAttribute("aria-pressed",F[key].includes(v));
+    b.onclick=()=>{const i=F[key].indexOf(v);i<0?F[key].push(v):F[key].splice(i,1);b.setAttribute("aria-pressed",i<0);save();render()};el.append(b)}
+}
+function syncInputs(){
+  chips($("f-st"),Object.entries(STV),"st");chips($("f-ob"),Object.entries(OBL),"ob");chips($("f-ur"),Object.entries(URO),"ur");
+  $("q").value=F.q;$("f-od").value=F.od;$("f-do").value=F.do;$("f-new").checked=F.nw;$("f-dis").checked=F.dis;$("f-po").value=F.po;
+}
+
+function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function render(){
+  const live=all.filter(r=>!r.archiv&&r._ok);
+  $("k-o").textContent=live.filter(r=>r._s==="o").length;
+  $("k-h").textContent=live.filter(r=>r._hot).length;
+  $("k-p").textContent=live.filter(r=>r._s==="p").length;
+  $("k-n").textContent=live.filter(r=>r.prvniVyskyt>=addD(TODAY,-7)).length;
+  const rows=filtered(false),hid=filtered(true).filter(r=>!r._ok).length;
+  $("dis-l").textContent="Zobrazit i nedostupné"+(hid?" ("+hid+" skrytých)":"");
+  $("cnt").textContent=rows.length+" "+(rows.length===1?"výzva":rows.length>1&&rows.length<5?"výzvy":"výzev");
+  $("csv").hidden=!rows.length||!dl;
+  const L=$("list");L.innerHTML="";
+  if(!rows.length){const e=el("div","empty");e.append(el("h3",null,all.length?"Žádná výzva neodpovídá filtrům":"Zatím tu nejsou žádné výzvy"),el("p",null,all.length?"Zkuste uvolnit filtry nebo zobrazit i nedostupné výzvy.":"Data doplní noční sběr z webů poskytovatelů."));L.append(e)}
+  for(const r of rows){
+    const it=el("article","it"+(r._hot?" hot":"")+(r._ok?"":" dis"));it.tabIndex=0;
+    it.append(el("h3",null,r.nazev));
+    it.append(el("div","meta",[r.poskytovatel,r.program].filter(Boolean).join(" · ")));
+    const tg=el("div","tags");for(const o of r.oblasti||[])tg.append(el("span","tg",OBL[o]||o));if(!r._ok)tg.append(el("span","tg","nedostupná pro obec"));it.append(tg);
+    const sd=el("div","side");sd.append(el("span","st "+r._s,STV[r._s]));
+    const d=r._s==="p"?r.prijemOd:r.prijemDo;sd.append(el("span","dl",d?(r._s==="p"?"od ":"do ")+cz(d):"termín neuveden"));
+    if(r.maxDotaceKc)sd.append(el("span","amt","až "+kc(r.maxDotaceKc)));
+    it.append(sd);
+    it.onclick=()=>detail(r);it.onkeydown=e=>{if(e.key==="Enter")detail(r)};
+    L.append(it);
+  }
+  drawAxis();
+}
+
+const ax=$("ax");
+function drawAxis(){
+  const W=ax.clientWidth,H=ax.clientHeight;if(!W)return;
+  const pts=all.filter(r=>!r.archiv&&r._ok&&r._s==="o"&&r.prijemDo&&r.prijemDo<=addD(TODAY,90));
+  $("ax-t").textContent=pts.length?"Uzávěrky v příštích 90 dnech: "+pts.length:"Uzávěrky v příštích 90 dnech";
+  const m=16,x=d=>m+(W-2*m)*(dnum(d)-dnum(TODAY))/90,base=H-34;
+  let s='<line x1="'+m+'" x2="'+(W-m)+'" y1="'+base+'" y2="'+base+'" stroke="var(--ink)" stroke-width="2"/>';
+  s+='<rect x="'+m+'" y="'+(base-4)+'" width="'+(x(addD(TODAY,14))-m)+'" height="8" fill="var(--red)" opacity=".85"/>';
+  const step=W<520?30:15;
+  for(let i=0;i<=90;i+=step){const d=addD(TODAY,i),X=x(d);s+='<line x1="'+X+'" x2="'+X+'" y1="'+(base)+'" y2="'+(base+6)+'" stroke="var(--ink)"/>';
+    const [,mm,dd]=d.split("-");s+='<text x="'+X+'" y="'+(base+22)+'" text-anchor="'+(i===0?"start":i>=90-step/2?"end":"middle")+'">'+(i===0?"dnes":(+dd)+". "+(+mm)+".")+'</text>'}
+  const lanes={};
+  pts.sort((a,b)=>a.prijemDo.localeCompare(b.prijemDo)).forEach((r,i)=>{
+    const X=x(r.prijemDo),k=Math.round(X/14);lanes[k]=(lanes[k]||0)+1;const lv=lanes[k]-1;
+    const Y=base-18-lv*18;if(Y<8)return;
+    s+='<circle class="mk" data-i="'+i+'" cx="'+X+'" cy="'+Y+'" r="7" fill="'+(r._hot?"var(--red)":"var(--sl)")+'" stroke="var(--pn)" stroke-width="2"><title></title></circle>';
+  });
+  if(!pts.length)s+='<text x="'+(W/2)+'" y="'+(base-40)+'" text-anchor="middle" fill="var(--mut)">Žádná otevřená výzva s uzávěrkou v tomto období</text>';
+  ax.innerHTML=s;
+  ax.querySelectorAll("circle.mk").forEach(c=>{const r=pts[+c.dataset.i];c.querySelector("title").textContent=r.nazev+", do "+cz(r.prijemDo);c.onclick=()=>detail(r)});
+}
+const axRO=new ResizeObserver(drawAxis);axRO.observe(ax);
+
+function detail(r){
+  $("d-t").textContent=r.nazev;$("d-w").hidden=!r.overit;
+  const a=$("d-a");if(/^https:\/\//.test(r.url||"")){a.href=r.url;a.hidden=false}else a.hidden=true;
+  $("d-p").textContent=r.popis||"";
+  const kv=$("d-kv");kv.innerHTML="";
+  const lim=r.limitObyvatel?[r.limitObyvatel.min!=null?"od "+r.limitObyvatel.min:"",r.limitObyvatel.max!=null?"do "+r.limitObyvatel.max:""].filter(Boolean).join(" ")+" obyvatel":"";
+  const src=srcs.find(z=>z._id===r.zdroj);
+  for(const [k,v] of [["Stav",STV[r._s]+(r._ok?"":" (pro Budišovice nedostupná)")],["Poskytovatel",r.poskytovatel],["Úroveň",URO[r.uroven]||r.uroven],["Program",r.program],["Příjem žádostí od",cz(r.prijemOd)],["Příjem žádostí do",cz(r.prijemDo)],["Oblasti",(r.oblasti||[]).map(o=>OBL[o]||o).join(", ")],["Žadatelé",(r.zadatele||[]).join(", ")],["Velikost obce",lim],["Alokace výzvy",kc(r.alokaceKc)],["Max. dotace na projekt",kc(r.maxDotaceKc)],["Míra podpory",r.miraPodpory],["Zdroj",src?src.nazev:r.zdroj],["Poprvé zachyceno",cz(r.prvniVyskyt)],["Poslední změna",cz(r.posledniZmena)],["Naposledy ověřeno",cz(r.posledniOvereni)]]){
+    if(!v)continue;kv.append(el("dt",null,k),el("dd",null,v));
+  }
+  const h=$("d-h");h.innerHTML="";
+  const z=(r.zmeny||[]).slice().reverse();
+  if(!z.length)h.append(el("li",null,"Beze změn od prvního zachycení."));
+  for(const c of z)h.append(el("li",null,cz(c.datum)+": "+c.pole+" "+(c.puvodne??"–")+" → "+(c.nove??"–")));
+  $("ov").hidden=false;$("x").focus();
+}
+$("x").onclick=()=>$("ov").hidden=true;
+$("ov").onclick=e=>{if(e.target.id==="ov")$("ov").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("ov").hidden=true});
+
+$("q").oninput=e=>{F.q=e.target.value;save();render()};
+$("f-po").onchange=e=>{F.po=e.target.value;save();render()};
+$("f-od").onchange=e=>{F.od=e.target.value;save();render()};
+$("f-do").onchange=e=>{F.do=e.target.value;save();render()};
+$("f-new").onchange=e=>{F.nw=e.target.checked;save();render()};
+$("f-dis").onchange=e=>{F.dis=e.target.checked;save();render()};
+$("reset").onclick=()=>{Object.assign(F,{st:["o","p"],ob:[],ur:[],po:"",od:"",do:"",nw:false,dis:false,q:""});save();syncInputs();render()};
+
+const dl=true;
+$("csv").onclick=async()=>{
+  const cols=[["nazev","Název"],["poskytovatel","Poskytovatel"],["uroven","Úroveň"],["program","Program"],["_s","Stav"],["prijemOd","Příjem od"],["prijemDo","Příjem do"],["oblasti","Oblasti"],["maxDotaceKc","Max. dotace Kč"],["alokaceKc","Alokace Kč"],["miraPodpory","Míra podpory"],["url","Odkaz"]];
+  const esc=v=>{v=v==null?"":Array.isArray(v)?v.join(", "):String(v);if(/^[=+\-@]/.test(v))v="'"+v;return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const lines=[cols.map(c=>c[1]).join(";")].concat(filtered(false).map(r=>cols.map(([k])=>esc(k==="_s"?STV[r._s]:r[k])).join(";")));
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download="dotace-budisovice-"+TODAY+".csv";document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+};
+
+function route(){
+  const z=VIEW;
+  $("v-zdroje").hidden=!z;$("v-dotace").hidden=z;$("v-axis").hidden=z;
+  $("nv-z").toggleAttribute("aria-current",z);$("nv-d").toggleAttribute("aria-current",!z);
+  if(z)$("nv-z").setAttribute("aria-current","page");else $("nv-d").setAttribute("aria-current","page");
+  if(!z)drawAxis();
+}
+$("nv-d").onclick=e=>{e.preventDefault();VIEW=false;save();route()};
+$("nv-z").onclick=e=>{e.preventDefault();VIEW=true;save();route();renderSrc()};
+window.addEventListener("hashchange",()=>{VIEW=readHash();syncInputs();route();render()});
+
+function renderSrc(){
+  const b=$("srcb");b.innerHTML="";
+  for(const z of srcs.slice().sort((a,c)=>(a.priorita||9)-(c.priorita||9)||(a.nazev||"").localeCompare(c.nazev||"","cs"))){
+    const tr=document.createElement("tr");
+    const t1=el("td");t1.dataset.l="Zdroj";if(/^https:\/\//.test(z.url||"")){const a=el("a",null,z.nazev);a.href=z.url;a.target="_blank";a.rel="noopener";t1.append(a)}else t1.textContent=z.nazev;
+    const err=(z.chybyZaSebou||0)>0;
+    const cells=[t1,el("td",null,URO[z.uroven]||z.uroven),el("td","n",String(z.priorita??"")),el("td",err?"bad":null,!z.aktivni?"Zatím nesledován":err?"Chyba "+z.chybyZaSebou+"× za sebou":"V pořádku"),el("td","nw",z.posledniBeh?cz(String(z.posledniBeh).slice(0,10)):"–"),el("td","n",z.posledniPocet!=null?String(z.posledniPocet):"–")];
+    ["Zdroj","Úroveň","Priorita","Stav","Poslední běh","Záznamů"].forEach((l,i)=>cells[i].dataset.l=l);
+    tr.append(...cells);b.append(tr);
+  }
+  if(!srcs.length){const tr=document.createElement("tr");const td=el("td",null,"Seznam zdrojů je zatím prázdný.");td.colSpan=6;tr.append(td);b.append(tr)}
+  const r=runs.sort((a,c)=>c._id.localeCompare(a._id))[0],R=$("run");R.innerHTML="";
+  if(!r){R.textContent="Poslední běh: zatím neproběhl.";return}
+  R.append(el("b",null,"Poslední běh "+cz(r._id)));
+  const ul=el("ul");let nov=0;
+  for(const [k,v] of Object.entries(r.zdroje||{})){if(v&&typeof v==="object"){nov+=v.nove||0;if(v.chyba)ul.append(el("li",null,k+": "+v.chyba))}}
+  for(const u of r.upozorneni||[])ul.append(el("li",null,String(u)));
+  R.append(el("span",null,", nových výzev: "+nov));if(ul.children.length)R.append(ul);
+}
+
+function fail(msg){$("cnt").textContent=msg;const L=$("list");L.innerHTML="";const e=el("div","empty");e.append(el("h3",null,"Data se nepodařilo načíst"),el("p",null,msg));L.append(e)}
+
+syncInputs();route();render();$("cnt").textContent="Načítám…";
+(async()=>{
+  const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),10000);
+  const get=f=>fetch("data/"+f+"?t="+Date.now(),{signal:ac.signal}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+  try{
+    const [d,z,b,p]=await Promise.all([get("dotace.json"),get("zdroje.json").catch(()=>[]),get("beh.json").catch(()=>null),get("profil.json").catch(()=>null)]);
+    clearTimeout(timer);
+    if(p)profil=Object.assign(profil,p);
+    all=(Array.isArray(d)?d:[]).map(r=>prep(r,r.id));
+    srcs=(Array.isArray(z)?z:[]).map(x=>Object.assign({_id:x.id},x));
+    runs=b&&b.id?[Object.assign({_id:b.id},b)]:[];
+    const po=[...new Set(all.filter(r=>!r.archiv).map(r=>r.poskytovatel).filter(Boolean))].sort((a,c)=>a.localeCompare(c,"cs"));
+    const s=$("f-po");s.length=1;for(const x of po){const o=document.createElement("option");o.value=x;o.textContent=x;s.append(o)}s.value=F.po;
+    if(runs[0])$("sub").textContent="Výzvy pro obec z EU, státu, kraje a MAS Opavsko · data k "+cz(runs[0]._id);
+    render();renderSrc();
+  }catch(e){clearTimeout(timer);fail(e.name==="AbortError"?"Načítání trvá příliš dlouho. Zkuste stránku otevřít znovu.":"Data se nepodařilo načíst. Zkuste to prosím později.")}
+})();
+}
+</script>
+</body>
+</html>
