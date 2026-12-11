@@ -514,7 +514,25 @@
 "posledniZmena": "2026-12-11",
 "posledniOvereni": "2026-12-11",
 "zmeny": [],
-"archiv": false
+"archiv": false,
+"dokumenty": [
+{
+"nazev": "Podmínky grantového řízení",
+"url": "https://www.nadacecez.cz/file/edee/2026/08/podminky-gr-oranzove-hriste-2026_02.pdf"
+},
+{
+"nazev": "Informace pro žadatele",
+"url": "https://www.nadacecez.cz/file/edee/2026/11/oranzove-hriste_informace-pro-zadatele-2026_03.pdf"
+},
+{
+"nazev": "Souhlas vlastníka pozemku (formulář)",
+"url": "https://www.nadacecez.cz/file/edee/2024/09/oranzove-hriste_souhlas-vlastnika-pozemku.docx"
+},
+{
+"nazev": "Časté dotazy",
+"url": "https://www.nadacecez.cz/file/edee/2024/04/faq_oranzove-hriste-2024.pdf"
+}
+]
 },
 {
 "id": "ec211604dd87",
@@ -539,7 +557,17 @@
 "posledniZmena": "2026-12-11",
 "posledniOvereni": "2026-12-11",
 "zmeny": [],
-"archiv": false
+"archiv": false,
+"dokumenty": [
+{
+"nazev": "Podmínky grantového řízení",
+"url": "https://www.nadacecez.cz/file/edee/2026/08/podminky-gr-podpora-regionu-zari-2026.pdf"
+},
+{
+"nazev": "Informace pro žadatele",
+"url": "https://www.nadacecez.cz/file/edee/2026/08/informace-pro-zadatele-zari-2026.pdf"
+}
+]
 },
 {
 "id": "24089aff7966",
@@ -561,7 +589,21 @@
 "posledniZmena": "2026-12-11",
 "posledniOvereni": "2026-12-11",
 "zmeny": [],
-"archiv": false
+"archiv": false,
+"dokumenty": [
+{
+"nazev": "Podmínky grantového řízení 2027",
+"url": "https://www.nadacecez.cz/file/edee/2026/12/podminky-gr-stromy-2027.pdf"
+},
+{
+"nazev": "Informace pro žadatele a přehled dřevin",
+"url": "https://www.nadacecez.cz/file/edee/2026/01/stromy_informace-pro-zadatele-2026.pdf"
+},
+{
+"nazev": "Souhlas vlastníka pozemku (formulář)",
+"url": "https://www.nadacecez.cz/file/edee/2024/09/stromy_souhlas-vlastnika-pozemku-20240905-130553.docx"
+}
+]
 },
 {
 "id": "75d3ff0f38f3",
@@ -587,7 +629,17 @@
 "posledniZmena": "2026-12-11",
 "posledniOvereni": "2026-12-11",
 "zmeny": [],
-"archiv": false
+"archiv": false,
+"dokumenty": [
+{
+"nazev": "Podmínky grantového řízení 2026",
+"url": "https://www.nadacecez.cz/file/edee/2025/12/podminky-gr-oranzovy-prechod-2026-20251205-124356.pdf"
+},
+{
+"nazev": "Informace pro žadatele",
+"url": "https://www.nadacecez.cz/file/edee/2026/01/oranzovy-prechod_informace-pro-zadatele_2026.pdf"
+}
+]
 },
 {
 "id": "3503d8c8c013",
@@ -610,7 +662,17 @@
 "posledniZmena": "2026-12-11",
 "posledniOvereni": "2026-12-11",
 "zmeny": [],
-"archiv": false
+"archiv": false,
+"dokumenty": [
+{
+"nazev": "Podmínky grantového řízení 2027",
+"url": "https://www.nadacecez.cz/file/edee/2026/12/grantova-rizeni-2027-stopy-a-trasy.pdf"
+},
+{
+"nazev": "Informace pro žadatele",
+"url": "https://www.nadacecez.cz/file/edee/2026/08/stopy-a-trasy_informace-pro-zadatele-2026_02.pdf"
+}
+]
 },
 {
 "id": "8c7a8b59ea91",
@@ -633,7 +695,21 @@
 "posledniZmena": "2026-12-11",
 "posledniOvereni": "2026-12-11",
 "zmeny": [],
-"archiv": false
+"archiv": false,
+"dokumenty": [
+{
+"nazev": "Text výzvy (znění dodatku č. 1)",
+"url": "https://nsa.gov.cz/wp-content/uploads/2026/12/1_2027_Vyzva-MK27_ve-zneni-dodatku-c.-1.pdf"
+},
+{
+"nazev": "Příloha 1: Obecné podmínky",
+"url": "https://nsa.gov.cz/wp-content/uploads/2026/12/1_2027_Priloha-c.-1_Obecne-podminky-poskytnuti-dotace-vcetne-vymezeni-pojmu-1.pdf"
+},
+{
+"nazev": "Časté dotazy",
+"url": "https://nsa.gov.cz/wp-content/uploads/2026/12/1_2027_MK2027_FAQ.pdf"
+}
+]
 },
 {
 "id": "660832cc8718",
