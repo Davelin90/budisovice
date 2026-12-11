@@ -1,0 +1,32 @@
+{"nazev":"Náš program","popis":"Volební program pro komunální volby 9. a 10. října 2026","oblasti":[
+{"id":"1","nazev":"Infrastruktura a rozvoj obce","body":[
+{"id":"1.1","text":"Dokončit výstavbu vodovodu v Zátiší a umožnit připojení cca 130 objektům."},
+{"id":"1.2","text":"Přeměnit nevyužitou obecní stavbu na nové byty."},
+{"id":"1.3","text":"Realizovat nový úsek chodníku podél ulice Ostravská mezi ulicemi Kanihurská a Pod Kanihurou."},
+{"id":"1.4","text":"Vybudovat přístřešek u autobusové zastávky Budišovice, ZD."},
+{"id":"1.5","text":"Částečně rekonstruovat budovu obecního úřadu s důrazem na energetické úspory."}]},
+{"id":"2","nazev":"Děti, rodiny, sport a volný čas","body":[
+{"id":"2.1","text":"Zvelebit dětské hřiště a nahradit štěrkový povrch bezpečnějším tartanem."},
+{"id":"2.2","text":"Najít vhodné umístění pro herní prvek loď a znovu jej zpřístupnit dětem."},
+{"id":"2.3","text":"Vybudovat venkovní workoutovou zónu pro všechny věkové kategorie."},
+{"id":"2.4","text":"Propojit Budišovice se stávající sítí cyklostezek v okolí."},
+{"id":"2.5","text":"Nadále podporovat TJ Sokol Budišovice a sportovní aktivity pro všechny generace."},
+{"id":"2.6","text":"Pokračovat ve spolupráci s MŠ Budišovice na vytváření kvalitního prostředí pro děti."},
+{"id":"2.7","text":"Rozšířit nabídku volnočasových aktivit pro děti a mládež přímo v obci."}]},
+{"id":"3","nazev":"Otevřená a moderní obec","body":[
+{"id":"3.1","text":"Aktivně vyhledávat dotační příležitosti pro financování obecních projektů."},
+{"id":"3.2","text":"Zajišťovat informovanost občanů prostřednictvím obecního Facebooku a webu."},
+{"id":"3.3","text":"Modernizovat obecní zpravodaj a pravidelně jej distribuovat do schránek občanů."},
+{"id":"3.4","text":"Vytvářet prostor pro názory a podněty občanů při rozvoji obce."}]},
+{"id":"4","nazev":"Komunita a sousedství","body":[
+{"id":"4.1","text":"Usilovat o postupnou proměnu areálu bývalého JZD v prostor pro komunitní, volnočasové a společenské aktivity."},
+{"id":"4.2","text":"Vytvářet příznivé podmínky pro činnost místních spolků: Sboru dobrovolných hasičů, TJ Sokol Budišovice, Mysliveckého spolku Benitky – Pustá Polom, klubu důchodců, skautů, včelařů a dalších místních iniciativ."},
+{"id":"4.3","text":"Pořádat kulturní, sportovní a komunitní akce a podporovat místní organizace při jejich pořádání."},
+{"id":"4.4","text":"Podporovat místní podnikatele, obchody a služby."},
+{"id":"4.5","text":"Vytvářet příležitosti pro aktivní život seniorů a mezigenerační setkávání."}]},
+{"id":"5","nazev":"Životní prostředí a krajina","body":[
+{"id":"5.1","text":"Informovat občany o dotačních programech na úspory energií a výměnu zdrojů vytápění s cílem zlepšit kvalitu ovzduší."},
+{"id":"5.2","text":"Pořádat jarní dobrovolnickou akci zaměřenou na úklid příjezdových cest a okolí obce."},
+{"id":"5.3","text":"Pečovat o zeleň, rozšiřovat ji a zvelebovat veřejná prostranství v obci."},
+{"id":"5.4","text":"Podporovat zadržování vody v krajině, například založením obecního sadu."}]}
+]}

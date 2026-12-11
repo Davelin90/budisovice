@@ -50,7 +50,7 @@ nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
   <div class="tab-red"></div>
   <div class="hd">
     <div class="brand"><a href="./" id="home" class="home" title="Načíst znovu" aria-label="Dotace pro Budišovice, načíst znovu"><img src="logo.png" alt="Znak obce Budišovice" width="163" height="192"></a><div><h1>Dotace pro Budišovice</h1><p id="sub">Výzvy pro obec z EU, státu, kraje, MAS Opavsko a nadací</p></div></div>
-    <nav><a href="#" id="nv-d">Výzvy</a><a href="#v=zdroje" id="nv-z">Sledované zdroje</a></nav>
+    <nav><a href="#" id="nv-d">Výzvy</a><a href="#v=program" id="nv-p">Program</a><a href="#v=zdroje" id="nv-z">Sledované zdroje</a></nav>
   </div>
   <div class="kpi" id="kpi">
     <div><b id="k-o">–</b><span>otevřených</span></div>
@@ -123,6 +123,7 @@ svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke
     <div><h3><label for="f-po">Poskytovatel</label></h3><select id="f-po"><option value="">Všichni</option></select></div>
     <div><h3>Uzávěrka mezi</h3><div class="two"><input type="date" id="f-od" aria-label="od"><input type="date" id="f-do" aria-label="do"></div></div>
     <label class="ck"><input type="checkbox" id="f-new"> Jen novinky za 7 dní</label>
+    <label class="ck"><input type="checkbox" id="f-pr"> <span><span class="star">★</span> Jen dotace k programu</span></label>
     <label class="ck"><input type="checkbox" id="f-dis"> <span id="dis-l">Zobrazit i nedostupné</span></label>
     <button class="btn ghost" id="reset" type="button">Zrušit filtry</button>
     </div>
@@ -145,6 +146,36 @@ svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke
 .run ul{margin:6px 0 0;padding-left:20px}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.stack td.n{text-align:right}}
 </style>
+<style>
+:root{--gold:light-dark(#f2b705,#f5c33b);--goldink:#3a2c00}
+.star{color:var(--gold);-webkit-text-stroke:.5px #8a6a00}
+.tg.pf{background:var(--gold);border-color:var(--gold);color:var(--goldink);font-weight:600}
+.tg.pm{border:1.5px dashed var(--gold);font-weight:600}
+.prg h2{font-size:30px;margin-bottom:6px}
+.prg .lead{color:var(--mut);margin:0 0 18px}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px;margin:0 0 20px}
+.pa{margin:0 0 26px}
+.pa h3{font-size:22px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:4px}
+.pb{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--ln)}
+.pb .no{font:600 18px/1.3 "Source Serif 4",Georgia,serif;color:var(--mut)}
+.pb.hit .no{color:var(--ink)}
+.pb p{margin:0}
+.pb .gr{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pb .gr button{font:inherit;font-size:14px;cursor:pointer;min-height:36px;padding:4px 10px;border-radius:4px;text-align:left;color:var(--ink);background:var(--bg)}
+.pb .gr button.pf{background:var(--gold);border:1px solid var(--gold);color:var(--goldink);font-weight:600}
+.pb .gr button.pm{border:1.5px dashed var(--gold)}
+.pb .none{grid-column:2;color:var(--mut);font-size:14px;margin-top:4px}
+.pfit{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pfit li{border-left:4px solid var(--gold);padding:6px 10px;background:color-mix(in srgb,var(--gold) 10%,var(--bg))}
+.pfit li.pm{border-left-style:dashed}
+.pfit small{display:block;color:var(--mut);font-size:14px}
+</style>
+<section class="band prg" id="v-program" hidden><div class="wrap">
+  <h2>Program a vhodné dotace</h2>
+  <p class="lead" id="p-lead">Body volebního programu a dotace, které by na ně mohly být využity. Shoda se kontroluje každý den v 6:00.</p>
+  <div class="leg"><span class="tg pf">★ dobrá shoda</span><span class="tg pm">☆ možná shoda</span><span>Klepnutím na dotaci otevřete detail.</span></div>
+  <div id="p-list"><p class="lead">Program se načítá…</p></div>
+</div></section>
 <section class="band src" id="v-zdroje" hidden><div class="wrap">
   <h2 style="font-size:30px;margin-bottom:8px">Sledované zdroje</h2>
   <p style="color:var(--mut);margin:0 0 18px">Weby, které aplikace každou noc prochází. Detail výzvy je vždy na webu poskytovatele.</p>
@@ -181,6 +212,7 @@ svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke
   <div id="d-w" class="warn" hidden>Termín ověřte na webu poskytovatele.</div>
   <a id="d-a" class="go" target="_blank" rel="noopener">Detail na webu poskytovatele</a>
   <p id="d-p"></p>
+  <div id="d-pw" hidden><h3 style="font-size:18px;margin:20px 0 6px"><span class="star">★</span> Vazba na program</h3><ul class="pfit" id="d-pf"></ul></div>
   <div id="d-dw" hidden><h3 style="font-size:18px;margin:20px 0 6px">Dokumenty výzvy</h3><ul class="docs" id="d-docs"></ul></div>
   <dl class="kv" id="d-kv"></dl>
   <h3 style="font-size:18px;margin:20px 0 6px">Historie změn termínů a částek</h3>
@@ -203,23 +235,26 @@ const kc=n=>typeof n==="number"?n.toLocaleString("cs-CZ")+" Kč":"";
 const norm=s=>(s||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
 let profil={pocetObyvatel:811,mas:"MAS Opavsko"};
 let all=[],srcs=[],runs=[];
-const F={st:["o","p"],ob:[],ur:[],po:"",od:"",do:"",nw:false,dis:false,q:""};
+let PROG=null,FIT={};
+const fitOf=r=>(FIT[r._id]&&FIT[r._id].body)||[];
+const bodText=id=>{for(const a of (PROG&&PROG.oblasti)||[])for(const b of a.body||[])if(b.id===id)return b.text;return ""};
+const F={st:["o","p"],ob:[],ur:[],po:"",od:"",do:"",nw:false,pr:false,dis:false,q:""};
 const DEF=JSON.stringify(F);
 function readHash(){
   const p=new URLSearchParams(location.hash.slice(1));
   const d=JSON.parse(DEF);
   for(const k of ["st","ob","ur"])if(p.has(k))d[k]=p.get(k).split(",").filter(Boolean);
   for(const k of ["po","od","do","q"])if(p.has(k))d[k]=p.get(k);
-  d.nw=p.get("nw")==="1";d.dis=p.get("dis")==="1";
-  Object.assign(F,d);return p.get("v")==="zdroje";
+  d.nw=p.get("nw")==="1";d.pr=p.get("pr")==="1";d.dis=p.get("dis")==="1";
+  Object.assign(F,d);const v=p.get("v");return v==="zdroje"||v==="program"?v:"";
 }
 let VIEW=readHash();
 const save=()=>{
   const p=new URLSearchParams(),d=JSON.parse(DEF);
-  if(VIEW)p.set("v","zdroje");
+  if(VIEW)p.set("v",VIEW);
   for(const k of ["st","ob","ur"])if(F[k].join(",")!==d[k].join(","))p.set(k,F[k].join(","));
   for(const k of ["po","od","do","q"])if(F[k])p.set(k,F[k]);
-  if(F.nw)p.set("nw","1");if(F.dis)p.set("dis","1");
+  if(F.nw)p.set("nw","1");if(F.pr)p.set("pr","1");if(F.dis)p.set("dis","1");
   const h=p.toString();history.replaceState(null,"",h?"#"+h:location.pathname+location.search);
 };
 
@@ -256,6 +291,7 @@ function filtered(withDis){
     if(F.od&&(!r.prijemDo||r.prijemDo<F.od))return false;
     if(F.do&&(!r.prijemDo||r.prijemDo>F.do))return false;
     if(F.nw&&!(r.prvniVyskyt>=n7))return false;
+    if(F.pr&&!fitOf(r).length)return false;
     if(q&&!qmatch(r,q))return false;
     return true;
   }).sort((a,b)=>{
@@ -273,12 +309,13 @@ function chips(el,opts,key){
 }
 function syncInputs(){
   chips($("f-st"),Object.entries(STV),"st");chips($("f-ob"),Object.entries(OBL),"ob");chips($("f-ur"),Object.entries(URO),"ur");
-  $("q").value=F.q;$("f-od").value=F.od;$("f-do").value=F.do;$("f-new").checked=F.nw;$("f-dis").checked=F.dis;$("f-po").value=F.po;
+  $("q").value=F.q;$("f-od").value=F.od;$("f-do").value=F.do;$("f-new").checked=F.nw;$("f-pr").checked=F.pr;$("f-dis").checked=F.dis;$("f-po").value=F.po;
 }
 
 function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
-function fcount(){const d={st:["o","p"]};let n=0;if(F.st.join()!==d.st.join())n++;n+=F.ob.length+F.ur.length;for(const k of ["po","od","do"])if(F[k])n++;if(F.nw)n++;if(F.dis)n++;return n}
+function fcount(){const d={st:["o","p"]};let n=0;if(F.st.join()!==d.st.join())n++;n+=F.ob.length+F.ur.length;for(const k of ["po","od","do"])if(F[k])n++;if(F.nw)n++;if(F.pr)n++;if(F.dis)n++;return n}
 function render(){
+  if(VIEW==="program")setTimeout(renderProg,0);
   const fc=fcount(),ft=document.getElementById("ftog");if(ft)ft.textContent=fc?"Filtry ("+fc+")":"Filtry";
   const live=all.filter(r=>!r.archiv&&r._ok);
   $("k-o").textContent=live.filter(r=>r._s==="o").length;
@@ -295,7 +332,7 @@ function render(){
     const it=el("article","it"+(r._hot?" hot":"")+(r._ok?"":" dis"));it.tabIndex=0;
     it.append(el("h3",null,r.nazev));
     it.append(el("div","meta",[r.poskytovatel,r.program].filter(Boolean).join(" · ")));
-    const tg=el("div","tags");for(const o of r.oblasti||[])tg.append(el("span","tg",OBL[o]||o));if(!r._ok)tg.append(el("span","tg","nedostupná pro obec"));it.append(tg);
+    const tg=el("div","tags");for(const o of r.oblasti||[])tg.append(el("span","tg",OBL[o]||o));if(!r._ok)tg.append(el("span","tg","nedostupná pro obec"));const ff=fitOf(r);if(ff.length){const st=ff.some(x=>x.sila==="silny");tg.prepend(el("span","tg "+(st?"pf":"pm"),(st?"★":"☆")+" Program "+ff.map(x=>x.bod).join(", ")))}it.append(tg);
     const sd=el("div","side");sd.append(el("span","st "+r._s,STV[r._s]));
     const d=r._s==="p"?r.prijemOd:r.prijemDo;sd.append(el("span","dl",d?(r._s==="p"?"od ":"do ")+cz(d):"termín neuveden"));
     if(r.maxDotaceKc)sd.append(el("span","amt","až "+kc(r.maxDotaceKc)));
@@ -333,6 +370,9 @@ function detail(r){
   $("d-t").textContent=r.nazev;$("d-w").hidden=!r.overit;
   const a=$("d-a");if(/^https:\/\//.test(r.url||"")){a.href=r.url;a.hidden=false}else a.hidden=true;
   $("d-p").textContent=r.popis||"";
+  const pf=$("d-pf");pf.innerHTML="";
+  for(const x of fitOf(r)){const li=el("li",x.sila==="silny"?"pf":"pm");li.append(el("b",null,(x.sila==="silny"?"★ ":"☆ ")+x.bod+" "),el("span",null,bodText(x.bod)),el("small",null,x.duvod||""));pf.append(li)}
+  $("d-pw").hidden=!pf.children.length;
   const dd=$("d-docs");dd.innerHTML="";
   for(const d of Array.isArray(r.dokumenty)?r.dokumenty:[]){if(!d||!/^https:\/\//.test(d.url||""))continue;const li=el("li"),a=el("a");a.href=d.url;a.target="_blank";a.rel="noopener";const ext=(d.url.split("?")[0].match(/\.([a-z0-9]{2,4})$/i)||[])[1];a.append(el("b",null,ext?ext.toUpperCase():"ODKAZ"),el("span",null,d.nazev||"Dokument"));li.append(a);dd.append(li)}
   $("d-dw").hidden=!dd.children.length;
@@ -357,13 +397,14 @@ $("f-po").onchange=e=>{F.po=e.target.value;save();render()};
 $("f-od").onchange=e=>{F.od=e.target.value;save();render()};
 $("f-do").onchange=e=>{F.do=e.target.value;save();render()};
 $("f-new").onchange=e=>{F.nw=e.target.checked;save();render()};
+$("f-pr").onchange=e=>{F.pr=e.target.checked;save();render()};
 $("f-dis").onchange=e=>{F.dis=e.target.checked;save();render()};
 $("ftog").onclick=()=>{const a=$("ftog").closest(".flt"),o=a.classList.toggle("open");$("ftog").setAttribute("aria-expanded",o)};
 const tt=$("totop");
 window.addEventListener("scroll",()=>tt.classList.toggle("on",window.scrollY>400),{passive:true});
 tt.onclick=()=>{const rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:0,behavior:rm?"auto":"smooth"})};
 $("home").onclick=e=>{e.preventDefault();try{history.replaceState(null,"",location.pathname+location.search)}catch(x){}location.reload()};
-$("reset").onclick=()=>{Object.assign(F,{st:["o","p"],ob:[],ur:[],po:"",od:"",do:"",nw:false,dis:false,q:""});save();syncInputs();render()};
+$("reset").onclick=()=>{Object.assign(F,{st:["o","p"],ob:[],ur:[],po:"",od:"",do:"",nw:false,pr:false,dis:false,q:""});save();syncInputs();render()};
 
 const dl=true;
 $("csv").onclick=async()=>{
@@ -374,14 +415,34 @@ $("csv").onclick=async()=>{
 };
 
 function route(){
-  const z=VIEW;
-  $("v-zdroje").hidden=!z;$("v-dotace").hidden=z;$("v-axis").hidden=z;
-  $("nv-z").toggleAttribute("aria-current",z);$("nv-d").toggleAttribute("aria-current",!z);
-  if(z)$("nv-z").setAttribute("aria-current","page");else $("nv-d").setAttribute("aria-current","page");
-  if(!z)drawAxis();
+  const z=VIEW==="zdroje",pg=VIEW==="program",d=!VIEW;
+  $("v-zdroje").hidden=!z;$("v-program").hidden=!pg;$("v-dotace").hidden=!d;$("v-axis").hidden=!d;
+  for(const [id,on] of [["nv-d",d],["nv-p",pg],["nv-z",z]]){const a=$(id);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}
+  if(d)drawAxis();if(pg)renderProg();
 }
-$("nv-d").onclick=e=>{e.preventDefault();VIEW=false;save();route()};
-$("nv-z").onclick=e=>{e.preventDefault();VIEW=true;save();route();renderSrc()};
+$("nv-d").onclick=e=>{e.preventDefault();VIEW="";save();route()};
+$("nv-p").onclick=e=>{e.preventDefault();VIEW="program";save();route()};
+$("nv-z").onclick=e=>{e.preventDefault();VIEW="zdroje";save();route();renderSrc()};
+function renderProg(){
+  const L=$("p-list");L.innerHTML="";
+  if(!PROG||!Array.isArray(PROG.oblasti)){L.append(el("p","lead","Program zatím není uložen."));return}
+  const live=all.filter(r=>!r.archiv&&r._s!=="u");
+  let hit=0,tot=0;
+  for(const a of PROG.oblasti){
+    const sec=el("div","pa");sec.append(el("h3",null,a.id+". "+a.nazev));
+    for(const b of a.body||[]){
+      tot++;
+      const gs=[];for(const r of live)for(const x of fitOf(r))if(x.bod===b.id)gs.push([r,x]);
+      gs.sort((p,q)=>(p[1].sila==="silny"?0:1)-(q[1].sila==="silny"?0:1));
+      const row=el("div","pb"+(gs.length?" hit":""));row.append(el("span","no",b.id),el("p",null,b.text));
+      if(gs.length){hit++;const g=el("div","gr");for(const [r,x] of gs){const bt=el("button",x.sila==="silny"?"pf":"pm",(x.sila==="silny"?"★ ":"☆ ")+r.nazev);bt.type="button";bt.title=x.duvod||"";bt.onclick=()=>detail(r);g.append(bt)}row.append(g)}
+      else row.append(el("span","none","Zatím bez vhodné dotace"));
+      sec.append(row);
+    }
+    L.append(sec);
+  }
+  $("p-lead").textContent="Body volebního programu a dotace, které by na ně mohly být využity. Vhodnou dotaci má "+hit+" z "+tot+" bodů. Shoda se kontroluje každý den v 6:00"+(FIT._overeno?", naposledy "+cz(FIT._overeno):"")+".";
+}
 window.addEventListener("hashchange",()=>{VIEW=readHash();syncInputs();route();render()});
 
 function renderSrc(){
@@ -411,7 +472,8 @@ syncInputs();route();render();$("cnt").textContent="Načítám…";
   const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),10000);
   const get=f=>fetch("data/"+f+"?t="+Date.now(),{signal:ac.signal}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
   try{
-    const [d,z,b,p]=await Promise.all([get("dotace.json"),get("zdroje.json").catch(()=>[]),get("beh.json").catch(()=>null),get("profil.json").catch(()=>null)]);
+    const [d,z,b,p,pg,ft]=await Promise.all([get("dotace.json"),get("zdroje.json").catch(()=>[]),get("beh.json").catch(()=>null),get("profil.json").catch(()=>null),get("program.json").catch(()=>null),get("fit.json").catch(()=>[])]);
+    PROG=pg;FIT={};for(const f of Array.isArray(ft)?ft:[]){FIT[f.id]=f;if(!FIT._overeno||f.overeno>FIT._overeno)FIT._overeno=f.overeno}
     clearTimeout(timer);
     if(p)profil=Object.assign(profil,p);
     all=(Array.isArray(d)?d:[]).map(r=>prep(r,r.id));
