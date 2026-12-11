@@ -139,6 +139,7 @@ svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke
 .src td.n{text-align:right;font-variant-numeric:tabular-nums}
 .src a{color:var(--sl);overflow-wrap:anywhere}
 .src .bad{color:var(--red);font-weight:600}
+.src .mut{color:var(--mut)}
 .run{background:var(--pn);border-radius:8px;padding:14px 16px;margin:0 0 18px}
 .run ul{margin:6px 0 0;padding-left:20px}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.stack td.n{text-align:right}}
@@ -387,7 +388,7 @@ function renderSrc(){
     const tr=document.createElement("tr");
     const t1=el("td");t1.dataset.l="Zdroj";if(/^https:\/\//.test(z.url||"")){const a=el("a",null,z.nazev);a.href=z.url;a.target="_blank";a.rel="noopener";t1.append(a)}else t1.textContent=z.nazev;
     const err=(z.chybyZaSebou||0)>0;
-    const cells=[t1,el("td",null,URO[z.uroven]||z.uroven),el("td","n",String(z.priorita??"")),el("td",err?"bad":null,!z.aktivni?"Zatím nesledován":err?"Chyba "+z.chybyZaSebou+"× za sebou":"V pořádku"),el("td","nw",z.posledniBeh?cz(String(z.posledniBeh).slice(0,10)):"–"),el("td","n",z.posledniPocet!=null?String(z.posledniPocet):"–")];
+    const cells=[t1,el("td",null,URO[z.uroven]||z.uroven),el("td","n",String(z.priorita??"")),el("td",err?"bad":(z.aktivni&&z.posledniPocet===0)?"mut":null,!z.aktivni?"Zatím nesledován":err?"Chyba "+z.chybyZaSebou+"× za sebou":z.posledniPocet===0?"Nic ke stažení":"V pořádku"),el("td","nw",z.posledniBeh?cz(String(z.posledniBeh).slice(0,10)):"–"),el("td","n",z.posledniPocet!=null?String(z.posledniPocet):"–")];
     ["Zdroj","Úroveň","Priorita","Stav","Poslední běh","Záznamů"].forEach((l,i)=>cells[i].dataset.l=l);
     tr.append(...cells);b.append(tr);
   }
