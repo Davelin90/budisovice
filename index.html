@@ -221,7 +221,13 @@ function dostupna(r){
   if(r.uroven==="MAS"&&norm(r.poskytovatel).indexOf(norm(profil.mas).replace(/^mas /,""))<0)return false;
   return true;
 }
-function prep(r,id){const s=stav(r);return Object.assign({},r,{_id:id,_s:s,_ok:dostupna(r),_hot:s==="o"&&r.prijemDo&&dnum(r.prijemDo)-dnum(TODAY)<=14,_q:norm((r.nazev||"")+" "+(r.popis||""))})}
+const ENDS=["ovych","ovymi","ovani","enim","ovou","ich","ych","ymi","emi","ami","ove","ova","ovy","eho","emu","ske","sky","ska","ski","ckem","cke","cky","ech","ach","ani","eni","ost","ou","em","ym","im","om","ho","mu","ky","ka","ke","i","e","a","u","y","o"];
+const stem=w=>{for(const e of ENDS)if(w.length-e.length>=3&&w.endsWith(e))return w.slice(0,-e.length);return w};
+const SYN=[["det","mladez","mladez","dorost","skol"],["vodovod","kanaliz","cistir","vodohosp"],["hasic","pozar","zbrojnic"],["sport","telocvic","hrist","telovychov"],["kultur","pamat","muzea","muzeu","knihov","folklor"],["senior","starnut"],["cyklo","cyklist"],["silnic","komunik","chodnik"],["energ","uspor","fotovolt","zatepl"],["bydl","bytov"]];
+const expand=qs=>{const out=new Set([qs]);for(const g of SYN)if(g.some(x=>qs.startsWith(x)||(qs.length>=4&&x.startsWith(qs))))for(const x of g)out.add(x);return [...out]};
+const hit=(ws,qs)=>ws.some(w=>w.startsWith(qs)||(qs.length>=4&&qs.startsWith(stem(w))&&stem(w).length>=4));
+function qmatch(r,q){return q.split(/\s+/).filter(Boolean).every(w=>{if(r._q.includes(w))return true;const qs=stem(w);return expand(qs).some(x=>hit(r._w,x))})}
+function prep(r,id){const s=stav(r);return Object.assign({},r,{_id:id,_s:s,_ok:dostupna(r),_hot:s==="o"&&r.prijemDo&&dnum(r.prijemDo)-dnum(TODAY)<=14,_q:norm((r.nazev||"")+" "+(r.popis||"")),_w:norm((r.nazev||"")+" "+(r.popis||"")+" "+(r.program||"")+" "+(r.oblasti||[]).map(o=>OBL[o]||o).join(" ")).split(/[^a-z0-9]+/).filter(x=>x.length>1)})}
 
 function filtered(withDis){
   const q=norm(F.q).trim(),n7=addD(TODAY,-7);
@@ -235,7 +241,7 @@ function filtered(withDis){
     if(F.od&&(!r.prijemDo||r.prijemDo<F.od))return false;
     if(F.do&&(!r.prijemDo||r.prijemDo>F.do))return false;
     if(F.nw&&!(r.prvniVyskyt>=n7))return false;
-    if(q&&!q.split(/\s+/).every(w=>r._q.includes(w)))return false;
+    if(q&&!qmatch(r,q))return false;
     return true;
   }).sort((a,b)=>{
     const o={o:0,p:1,u:2};if(o[a._s]!==o[b._s])return o[a._s]-o[b._s];
