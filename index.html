@@ -161,6 +161,12 @@ svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke
 .kv dd{overflow-wrap:anywhere}
 .hist{margin:0;padding-left:20px;font-size:15px}
 </style>
+<style>
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:8;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop svg{width:22px;height:22px}
+</style>
+<button class="totop" id="totop" type="button" aria-label="Zpět nahoru" title="Zpět nahoru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="ov" id="ov" hidden><div class="pnl" role="dialog" aria-modal="true" aria-labelledby="d-t">
   <button class="btn ghost" id="x" type="button">Zavřít</button>
   <h2 id="d-t"></h2>
@@ -341,6 +347,9 @@ $("f-do").onchange=e=>{F.do=e.target.value;save();render()};
 $("f-new").onchange=e=>{F.nw=e.target.checked;save();render()};
 $("f-dis").onchange=e=>{F.dis=e.target.checked;save();render()};
 $("ftog").onclick=()=>{const a=$("ftog").closest(".flt"),o=a.classList.toggle("open");$("ftog").setAttribute("aria-expanded",o)};
+const tt=$("totop");
+window.addEventListener("scroll",()=>tt.classList.toggle("on",window.scrollY>400),{passive:true});
+tt.onclick=()=>{const rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:0,behavior:rm?"auto":"smooth"})};
 $("reset").onclick=()=>{Object.assign(F,{st:["o","p"],ob:[],ur:[],po:"",od:"",do:"",nw:false,dis:false,q:""});save();syncInputs();render()};
 
 const dl=true;
