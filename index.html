@@ -48,7 +48,7 @@ nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
 <header class="band top"><div class="wrap">
   <div class="tab-red"></div>
   <div class="hd">
-    <div class="brand"><img src="logo.png" alt="Znak obce Budišovice" width="163" height="192"><div><h1>Dotace pro Budišovice</h1><p id="sub">Výzvy pro obec z EU, státu, kraje a MAS Opavsko</p></div></div>
+    <div class="brand"><img src="logo.png" alt="Znak obce Budišovice" width="163" height="192"><div><h1>Dotace pro Budišovice</h1><p id="sub">Výzvy pro obec z EU, státu, kraje, MAS Opavsko a nadací</p></div></div>
     <nav><a href="#" id="nv-d">Výzvy</a><a href="#v=zdroje" id="nv-z">Sledované zdroje</a></nav>
   </div>
   <div class="kpi" id="kpi">
@@ -184,7 +184,7 @@ svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke
 {
 const $=id=>document.getElementById(id);
 const OBL={"doprava":"Doprava","voda":"Voda","zivotni-prostredi":"Životní prostředí","energie":"Energie","skolstvi":"Školství","socialni-zdravotni":"Sociální a zdravotní","kultura-pamatky":"Kultura a památky","sport-volny-cas":"Sport a volný čas","cestovni-ruch":"Cestovní ruch","bydleni":"Bydlení","verejna-sprava-digitalizace":"Veřejná správa","bezpecnost-hasici":"Bezpečnost a hasiči","projektova-priprava":"Projektová příprava"};
-const URO={"EU":"EU","narodni":"Národní","krajska":"Krajská","MAS":"MAS"};
+const URO={"EU":"EU","narodni":"Národní","krajska":"Krajská","MAS":"MAS","nadace":"Nadace"};
 const STV={o:"Otevřená",p:"Připravovaná",u:"Uzavřená"};
 const pad=n=>String(n).padStart(2,"0");
 const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -408,7 +408,7 @@ syncInputs();route();render();$("cnt").textContent="Načítám…";
     runs=b&&b.id?[Object.assign({_id:b.id},b)]:[];
     const po=[...new Set(all.filter(r=>!r.archiv).map(r=>r.poskytovatel).filter(Boolean))].sort((a,c)=>a.localeCompare(c,"cs"));
     const s=$("f-po");s.length=1;for(const x of po){const o=document.createElement("option");o.value=x;o.textContent=x;s.append(o)}s.value=F.po;
-    if(runs[0])$("sub").textContent="Výzvy pro obec z EU, státu, kraje a MAS Opavsko · data k "+cz(runs[0]._id);
+    if(runs[0])$("sub").textContent="Výzvy pro obec z EU, státu, kraje, MAS Opavsko a nadací · data k "+cz(runs[0]._id);
     render();renderSrc();
   }catch(e){clearTimeout(timer);fail(e.name==="AbortError"?"Načítání trvá příliš dlouho. Zkuste stránku otevřít znovu.":"Data se nepodařilo načíst. Zkuste to prosím později.")}
 })();
