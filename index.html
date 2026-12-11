@@ -76,7 +76,10 @@ svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke
 .main{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
 .flt{background:var(--pn);border-radius:8px;padding:16px;display:grid;gap:16px}
-@media(min-width:821px){.flt{position:sticky;top:12px}}
+.more{display:grid;gap:16px}
+.ftog{display:none}
+@media(min-width:821px){.flt{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}}
+@media(max-width:820px){.flt{position:sticky;top:0;z-index:5;gap:10px;padding:10px 12px;border-radius:0 0 8px 8px;box-shadow:0 6px 12px -8px rgba(0,0,0,.35)}.ftog{display:inline-flex;justify-content:center}.flt:not(.open) .more{display:none}.flt.open{max-height:80vh;overflow-y:auto;overscroll-behavior:contain}.flt .qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}}
 .flt h3{font:600 14px Inter,sans-serif;margin:0 0 6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--ln);background:var(--bg);border-radius:99px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px}
@@ -109,7 +112,8 @@ svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke
 </style>
 <main class="band" id="v-dotace"><div class="wrap main">
   <aside class="flt" aria-label="Filtry">
-    <div><label class="ck" style="display:block;font:600 14px Inter;margin-bottom:6px" for="q">Hledat</label><input type="search" id="q" placeholder="název nebo popis"></div>
+    <div class="qrow"><div><label class="ck" style="display:block;font:600 14px Inter;margin-bottom:6px" for="q">Hledat</label><input type="search" id="q" placeholder="název nebo popis"></div><button class="btn ghost ftog" id="ftog" type="button" aria-expanded="false" aria-controls="fmore">Filtry</button></div>
+    <div class="more" id="fmore">
     <div><h3>Stav</h3><div class="chips" id="f-st"></div></div>
     <div><h3>Oblast</h3><div class="chips" id="f-ob"></div></div>
     <div><h3>Úroveň</h3><div class="chips" id="f-ur"></div></div>
@@ -118,6 +122,7 @@ svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke
     <label class="ck"><input type="checkbox" id="f-new"> Jen novinky za 7 dní</label>
     <label class="ck"><input type="checkbox" id="f-dis"> <span id="dis-l">Zobrazit i nedostupné</span></label>
     <button class="btn ghost" id="reset" type="button">Zrušit filtry</button>
+    </div>
   </aside>
   <section>
     <div class="bar"><p id="cnt">Načítám…</p><button class="btn" id="csv" type="button" hidden>Export CSV</button></div>
@@ -251,7 +256,9 @@ function syncInputs(){
 }
 
 function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function fcount(){const d={st:["o","p"]};let n=0;if(F.st.join()!==d.st.join())n++;n+=F.ob.length+F.ur.length;for(const k of ["po","od","do"])if(F[k])n++;if(F.nw)n++;if(F.dis)n++;return n}
 function render(){
+  const fc=fcount(),ft=document.getElementById("ftog");if(ft)ft.textContent=fc?"Filtry ("+fc+")":"Filtry";
   const live=all.filter(r=>!r.archiv&&r._ok);
   $("k-o").textContent=live.filter(r=>r._s==="o").length;
   $("k-h").textContent=live.filter(r=>r._hot).length;
@@ -327,6 +334,7 @@ $("f-od").onchange=e=>{F.od=e.target.value;save();render()};
 $("f-do").onchange=e=>{F.do=e.target.value;save();render()};
 $("f-new").onchange=e=>{F.nw=e.target.checked;save();render()};
 $("f-dis").onchange=e=>{F.dis=e.target.checked;save();render()};
+$("ftog").onclick=()=>{const a=$("ftog").closest(".flt"),o=a.classList.toggle("open");$("ftog").setAttribute("aria-expanded",o)};
 $("reset").onclick=()=>{Object.assign(F,{st:["o","p"],ob:[],ur:[],po:"",od:"",do:"",nw:false,dis:false,q:""});save();syncInputs();render()};
 
 const dl=true;
